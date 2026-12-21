@@ -54,6 +54,30 @@ def admin():
  if request.method == 'POST' and 'delete_id' in request.form:
   products=[x for x in products if str(x['id'])!=request.form['delete_id']]; save_products(products); flash('Product deleted.'); return redirect(url_for('admin'))
  return render_template('admin.html', products=products)
+@app.route('/sitemap.xml')
+def sitemap():
+    from flask import make_response
+
+    pages = [
+        'https://glam-street-by-kaur-final.onrender.com/'
+    ]
+
+    xml = render_template('sitemap.xml', pages=pages)
+    response = make_response(xml)
+    response.headers['Content-Type'] = 'application/xml'
+    return response
+
+
+@app.route('/robots.txt')
+def robots():
+    from flask import Response
+
+    content = """User-agent: *
+Allow: /
+
+Sitemap: https://glam-street-by-kaur-final.onrender.com/sitemap.xml
+"""
+    return Response(content, mimetype='text/plain')
 @app.route('/logout')
 def logout(): session.clear(); return redirect(url_for('home'))
 if __name__ == '__main__': app.run(debug=True)
