@@ -15,7 +15,7 @@ BASE = Path(__file__).parent
 DATA = BASE / 'products.json'
 IMG = BASE / 'static' / 'images'
 
-IG_URL = 'https://www.instagram.com/glamstreet.by_kaur/'
+IG_URL = 'https://ig.me/m/glamstreet.by_kaur'
 
 DEFAULT = [
     {
